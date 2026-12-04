@@ -60,7 +60,7 @@ public class Plugin : BaseUnityPlugin
     [HarmonyPatch(typeof(PlayerStats), "InitiateCharacter")]
     public static void SelectionInterface_EnterHub()
     {
-        GameObject TafelUnlocks = GameObject.Find("TafelUnlocks");
+        GameObject TafelUnlocks = GameObject.Find("TafelCredits");
         if (TafelUnlocks == null)
         {
             Console.WriteLine("TafelUnlocks is null exit");
@@ -70,7 +70,7 @@ public class Plugin : BaseUnityPlugin
         {
             TafelUnlocks.SetName("TafelMonsters");
             GameObject Props = GameObject.Find("Props");
-            GameObject TafelMonsters = Instantiate(TafelUnlocks, new Vector3(-10f, -11f, 0f), new Quaternion()) as GameObject;
+            GameObject TafelMonsters = Instantiate(TafelUnlocks, new Vector3(7f, -14f, 0f), new Quaternion()) as GameObject;
             TafelMonsters.transform.SetParent(Props.transform, true);
             foreach (Transform t in TafelMonsters.GetComponentInChildren<Transform>())
             {
